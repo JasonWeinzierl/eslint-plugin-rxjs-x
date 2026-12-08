@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   check:
-    uses: ./.github/workflows/ci.yml
+    uses: $/.github/workflows/ci.yml
 
   publish:
     name: Publish current release
