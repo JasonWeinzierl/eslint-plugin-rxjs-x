@@ -54,14 +54,14 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@fast-check/vitest": "^0.4.1",
+    "@fast-check/vitest": "^0.6.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/common-tags": "^1.8.4",
     "@types/node": "~20.19.43",
     "@typescript-eslint/rule-tester": "^8.75.0",
-    "@typescript/vfs": "^1.6.4",
-    "@vitest/coverage-v8": "^4.1.11",
-    "@vitest/eslint-plugin": "^1.6.27",
+    "@typescript/vfs": "^1.6.6",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/eslint-plugin": "^1.6.28",
     "common-tags": "^1.8.2",
     "eslint": "^10.10.0",
     "eslint-config-flat-gitignore": "^2.4.0",
@@ -74,7 +74,7 @@
     "eslint-plugin-perfectionist": "^5.10.0",
     "eslint-plugin-regexp": "^3.2.0",
     "eslint-plugin-unicorn": "^64.0.0",
-    "fast-check": "^4.9.0",
+    "fast-check": "^4.11.0",
     "jsonc-eslint-parser": "^3.3.0",
     "markdownlint-cli2": "~0.23.2",
     "rxjs": "^7.8.2",
@@ -82,7 +82,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "unrun": "~0.3.1",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "dependenciesMeta": {
     "unrs-resolver": {
