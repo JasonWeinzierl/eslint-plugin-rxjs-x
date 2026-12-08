@@ -229,6 +229,91 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
       },
     ),
     fromFixture(
+      'internal top-level module',
+      stripIndent`
+        import { Observable } from "rxjs/internal/Observable";
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { Observable } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'internal types',
+      stripIndent`
+        import { OperatorFunction } from "rxjs/internal/types";
+                                         ~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { OperatorFunction } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'internal operator module with root-only exports: timeout',
+      stripIndent`
+        import { timeout, TimeoutError } from "rxjs/internal/operators/timeout";
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { timeout, TimeoutError } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'internal operator module with root-only exports: groupBy',
+      stripIndent`
+        import { groupBy, GroupedObservable } from "rxjs/internal/operators/groupBy";
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { groupBy, GroupedObservable } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'internal operator module with root-only exports: onErrorResumeNextWith',
+      stripIndent`
+        import { onErrorResumeNextWith } from "rxjs/internal/operators/onErrorResumeNextWith";
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { onErrorResumeNextWith } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
       'internal unknown',
       stripIndent`
         import { getSymbolIterator } from "rxjs/internal/symbol/iterator";
@@ -248,23 +333,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
             messageId: 'suggest',
             output: stripIndent`
               import { OperatorSubscriber } from "rxjs/operators";
-            `,
-          },
-        ],
-      },
-    ),
-    fromFixture(
-      'wrong suggestion: name is exported from a different entry point',
-      stripIndent`
-        import { TimeoutError } from "rxjs/internal/operators/timeout";
-                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
-      `,
-      {
-        suggestions: [
-          {
-            messageId: 'suggest',
-            output: stripIndent`
-              import { TimeoutError } from "rxjs/operators";
             `,
           },
         ],
@@ -350,6 +418,23 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
             messageId: 'suggest',
             output: stripIndent`
               import * as mapModule from "rxjs/operators";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: name in a top-level module is not public',
+      stripIndent`
+        import { isSubscription } from "rxjs/internal/Subscription";
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { isSubscription } from "rxjs";
             `,
           },
         ],

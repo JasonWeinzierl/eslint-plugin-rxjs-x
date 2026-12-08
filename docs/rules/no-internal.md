@@ -9,7 +9,7 @@
 This rule effects failures if an internal module is specified as the import location.
 
 > [!WARNING]
-> The suggested fix is prefix-based (for example, `rxjs/internal/operators/*` becomes `rxjs/operators`).
+> The suggested fix is prefix-based (for example, `rxjs/internal/operators/*` becomes `rxjs/operators`, and `rxjs/internal/Observable` becomes `rxjs`).
 > The suggestion may be wrong, since some internal modules don't have a public equivalent or are exported from a different path.
 > Verify that any changed imports still work.
 
