@@ -50,6 +50,10 @@ export function isExportNamedDeclaration(
   return node.type === AST_NODE_TYPES.ExportNamedDeclaration;
 }
 
+export function isExportSpecifier(node: TSESTree.Node): node is TSESTree.ExportSpecifier {
+  return node.type === AST_NODE_TYPES.ExportSpecifier;
+}
+
 export function isExpressionStatement(
   node: TSESTree.Node,
 ): node is TSESTree.ExpressionStatement {
