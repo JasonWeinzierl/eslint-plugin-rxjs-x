@@ -10,7 +10,6 @@ export const noInternalRule = ruleCreator({
       description: 'Disallow importing internal modules.',
       recommended: 'recommended',
     },
-    fixable: 'code',
     hasSuggestions: true,
     messages: {
       forbidden: 'RxJS imports from internal are forbidden.',
@@ -65,7 +64,6 @@ export const noInternalRule = ruleCreator({
             return fixer.replaceText(node, replacement!);
           }
           context.report({
-            fix,
             messageId: 'forbidden',
             node,
             suggest: [{ fix, messageId: 'suggest' }],

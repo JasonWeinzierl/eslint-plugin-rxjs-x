@@ -30,10 +30,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest 1]
       `,
       {
-        output: stripIndent`
-          import { concat } from "rxjs";
-          import { map } from "rxjs/operators";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -61,10 +57,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest 1]
       `,
       {
-        output: stripIndent`
-          import { concat } from 'rxjs';
-          import { map } from 'rxjs/operators';
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -90,9 +82,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { ajax } from "rxjs";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -110,9 +99,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                              ~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { ajax } from "rxjs/ajax";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -130,9 +116,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { fromFetch } from "rxjs/fetch";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -150,9 +133,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { webSocket } from "rxjs/webSocket";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -170,9 +150,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { concat } from "rxjs";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -190,9 +167,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { map } from "rxjs/operators";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -210,9 +184,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { scheduled } from "rxjs";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -230,9 +201,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { asap } from "rxjs";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -250,9 +218,6 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
       `,
       {
-        output: stripIndent`
-          import { TestScheduler } from "rxjs/testing";
-        `,
         suggestions: [
           {
             messageId: 'suggest',
@@ -270,5 +235,126 @@ ruleTester({ types: false }).run('no-internal', noInternalRule, {
                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden]
       `,
     ),
+    // #region wrong suggestions
+    fromFixture(
+      'wrong suggestion: module is not public',
+      stripIndent`
+        import { OperatorSubscriber } from "rxjs/internal/operators/OperatorSubscriber";
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { OperatorSubscriber } from "rxjs/operators";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: name is exported from a different entry point',
+      stripIndent`
+        import { TimeoutError } from "rxjs/internal/operators/timeout";
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { TimeoutError } from "rxjs/operators";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: creation helper is not public',
+      stripIndent`
+        import { innerFrom } from "rxjs/internal/observable/innerFrom";
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { innerFrom } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: scheduler class is not public',
+      stripIndent`
+        import { AsyncAction } from "rxjs/internal/scheduler/AsyncAction";
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { AsyncAction } from "rxjs";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: testing class is not public',
+      stripIndent`
+        import { ColdObservable } from "rxjs/internal/testing/ColdObservable";
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { ColdObservable } from "rxjs/testing";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: name comes from a different operator',
+      stripIndent`
+        import { map } from "rxjs/internal/operators/filter";
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import { map } from "rxjs/operators";
+            `,
+          },
+        ],
+      },
+    ),
+    fromFixture(
+      'wrong suggestion: namespace import becomes the whole entry point',
+      stripIndent`
+        import * as mapModule from "rxjs/internal/operators/map";
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ [forbidden suggest]
+      `,
+      {
+        suggestions: [
+          {
+            messageId: 'suggest',
+            output: stripIndent`
+              import * as mapModule from "rxjs/operators";
+            `,
+          },
+        ],
+      },
+    ),
+    // #endregion wrong suggestions
   ],
 });
