@@ -5,7 +5,8 @@ import {
   isArrowFunctionExpression,
   isCallExpression,
   isFunctionDeclaration,
-  isIdentifier } from '../etc';
+  isIdentifier,
+} from '../etc';
 import { ruleCreator } from '../utils';
 
 type Options = readonly [{
@@ -67,8 +68,7 @@ The property can be specified as a regular expression string and is used to iden
       for (const arg of node.arguments) {
         if (isCallExpression(arg) && isIdentifier(arg.callee)
           && invalidOperatorsRegExp.test(arg.callee.name)
-          && isUnsafe(arg.arguments)
-        ) {
+          && isUnsafe(arg.arguments)) {
           context.report({
             messageId: 'forbidden',
             node: arg.callee,

@@ -57,8 +57,7 @@ export const noAsyncSubscribeRule = ruleCreator({
 
       if (couldBeObservable(callee.object)
         && (isArrowFunctionExpression(propNode.value)
-          || isFunctionExpression(propNode.value))
-      ) {
+          || isFunctionExpression(propNode.value))) {
         report(propNode.value);
       }
     }

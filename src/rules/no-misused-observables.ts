@@ -408,20 +408,35 @@ function voidFunctionArguments(
             const [elementType] = checker.getTypeArguments(type);
             for (let i = index; i < tsNode.arguments.length; i++) {
               checkObservableOrVoidArgument(
-                checker, tsNode, elementType, i, observableReturnIndices, voidReturnIndices,
+                checker,
+                tsNode,
+                elementType,
+                i,
+                observableReturnIndices,
+                voidReturnIndices,
               );
             }
           } else if (checker.isTupleType(type)) {
             const typeArgs = checker.getTypeArguments(type);
             for (let i = index; i < tsNode.arguments.length && i - index < typeArgs.length; i++) {
               checkObservableOrVoidArgument(
-                checker, tsNode, typeArgs[i - index], i, observableReturnIndices, voidReturnIndices,
+                checker,
+                tsNode,
+                typeArgs[i - index],
+                i,
+                observableReturnIndices,
+                voidReturnIndices,
               );
             }
           }
         } else {
           checkObservableOrVoidArgument(
-            checker, tsNode, type, index, observableReturnIndices, voidReturnIndices,
+            checker,
+            tsNode,
+            type,
+            index,
+            observableReturnIndices,
+            voidReturnIndices,
           );
         }
       }
@@ -453,7 +468,12 @@ function checkObservableOrVoidArgument(
   const contextualType = argument && checker.getContextualType(argument);
   if (contextualType != null && contextualType !== type) {
     checkObservableOrVoidArgument(
-      checker, node, contextualType, index, observableReturnIndices, voidReturnIndices,
+      checker,
+      node,
+      contextualType,
+      index,
+      observableReturnIndices,
+      voidReturnIndices,
     );
   }
 }
@@ -461,9 +481,7 @@ function checkObservableOrVoidArgument(
 function isObservableReturningFunctionType(type: ts.Type): boolean {
   return tsutils.unionConstituents(type).some(subType =>
     subType.getCallSignatures().some(signature =>
-      tsutilsEtcCouldBeType(signature.getReturnType(), 'Observable'),
-    ),
-  );
+      tsutilsEtcCouldBeType(signature.getReturnType(), 'Observable')));
 }
 
 function isVoidReturningFunctionType(

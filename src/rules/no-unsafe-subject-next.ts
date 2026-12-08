@@ -51,8 +51,7 @@ export const noUnsafeSubjectNext = ruleCreator({
           if (
             tsutils.isUnionType(typeArg)
             && typeArg.types.some((t) =>
-              tsutils.isTypeFlagSet(t, ts.TypeFlags.Void),
-            )
+              tsutils.isTypeFlagSet(t, ts.TypeFlags.Void))
           ) {
             return;
           }

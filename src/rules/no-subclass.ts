@@ -34,9 +34,8 @@ export const noSubclassRule = ruleCreator({
         '|',
       )})$/] > Identifier.superClass`]: (node: es.Identifier) => {
         if (
-          queryNames.some((name) =>
-            couldBeType(node, name, { name: /[/\\]rxjs[/\\]/ }),
-          )
+          queryNames.some(name =>
+            couldBeType(node, name, { name: /[/\\]rxjs[/\\]/ }))
         ) {
           context.report({
             messageId: 'forbidden',

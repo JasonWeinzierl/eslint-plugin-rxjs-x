@@ -5,7 +5,9 @@ import {
   getTypeServices,
   isCallExpression,
   isIdentifier,
-  isLiteral, isMemberExpression } from '../etc';
+  isLiteral,
+  isMemberExpression,
+} from '../etc';
 import { createRegExpForWords, ruleCreator } from '../utils';
 
 const DEFAULT_DISALLOW = [
