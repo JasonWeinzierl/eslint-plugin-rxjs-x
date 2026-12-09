@@ -5,9 +5,6 @@ import ts from 'typescript';
 import {
   getTypeServices,
   isAccessorProperty,
-  isArrowFunctionExpression,
-  isFunctionDeclaration,
-  isFunctionExpression,
   isJSXExpressionContainer,
   isMethodDefinition,
   isPropertyDefinition,
@@ -161,6 +158,10 @@ export const noMisusedObservablesRule = ruleCreator({
     };
 
     function checkArguments(node: es.CallExpression | es.NewExpression): void {
+      if (node.arguments.length === 0) {
+        return;
+      }
+
       const tsNode = esTreeNodeToTSNodeMap.get(node);
       const voidArgs = voidFunctionArguments(checker, tsNode);
       if (!voidArgs.size) {
@@ -292,22 +293,21 @@ export const noMisusedObservablesRule = ruleCreator({
       }
 
       // Optimization to avoid touching type info.
-      function getFunctionNode() {
+      const functionNode = (() => {
         let current: es.Node | undefined = node.parent;
-        while (
-          current
-          && !isArrowFunctionExpression(current)
-          && !isFunctionExpression(current)
-          && !isFunctionDeclaration(current)
-        ) {
+        while (current && !isFunction(current)) {
           current = current.parent;
         }
         return current;
+      })();
+
+      // A top-level return in CommonJS has no enclosing function signature.
+      if (!functionNode) {
+        return;
       }
-      const functionNode = getFunctionNode();
 
       if (
-        functionNode?.returnType
+        functionNode.returnType
         && !isPossiblyFunctionType(functionNode.returnType)
       ) {
         return;
@@ -388,24 +388,85 @@ function voidFunctionArguments(
     return new Set<number>();
   }
 
+  const observableReturnIndices = new Set<number>();
   const voidReturnIndices = new Set<number>();
   const type = checker.getTypeAtLocation(tsNode.expression);
 
+  // The resolved signature can prefer a void callback over a later Observable callback.
+  // See https://github.com/microsoft/TypeScript/issues/48077
   for (const subType of tsutils.unionConstituents(type)) {
     const signatures = ts.isCallExpression(tsNode)
       ? subType.getCallSignatures()
       : subType.getConstructSignatures();
     for (const signature of signatures) {
       for (const [index, parameter] of signature.parameters.entries()) {
+        const declaration = parameter.valueDeclaration;
         const type = checker.getTypeOfSymbolAtLocation(parameter, tsNode.expression);
-        if (isVoidReturningFunctionType(type)) {
-          voidReturnIndices.add(index);
+
+        if (declaration && ts.isParameter(declaration) && declaration.dotDotDotToken) {
+          if (!tsutils.isTypeReference(type)) {
+            continue;
+          }
+          if (checker.isArrayType(type)) {
+            const [elementType] = checker.getTypeArguments(type);
+            for (let i = index; i < tsNode.arguments.length; i++) {
+              checkObservableOrVoidArgument(
+                checker, tsNode, elementType, i, observableReturnIndices, voidReturnIndices,
+              );
+            }
+          } else if (checker.isTupleType(type)) {
+            const typeArgs = checker.getTypeArguments(type);
+            for (let i = index; i < tsNode.arguments.length && i - index < typeArgs.length; i++) {
+              checkObservableOrVoidArgument(
+                checker, tsNode, typeArgs[i - index], i, observableReturnIndices, voidReturnIndices,
+              );
+            }
+          }
+        } else {
+          checkObservableOrVoidArgument(
+            checker, tsNode, type, index, observableReturnIndices, voidReturnIndices,
+          );
         }
       }
     }
   }
 
+  for (const index of observableReturnIndices) {
+    voidReturnIndices.delete(index);
+  }
+
   return voidReturnIndices;
+}
+
+function checkObservableOrVoidArgument(
+  checker: ts.TypeChecker,
+  node: ts.CallExpression | ts.NewExpression,
+  type: ts.Type,
+  index: number,
+  observableReturnIndices: Set<number>,
+  voidReturnIndices: Set<number>,
+): void {
+  if (isObservableReturningFunctionType(type)) {
+    observableReturnIndices.add(index);
+  } else if (isVoidReturningFunctionType(type) && !observableReturnIndices.has(index)) {
+    voidReturnIndices.add(index);
+  }
+
+  const argument = node.arguments?.[index];
+  const contextualType = argument && checker.getContextualType(argument);
+  if (contextualType != null && contextualType !== type) {
+    checkObservableOrVoidArgument(
+      checker, node, contextualType, index, observableReturnIndices, voidReturnIndices,
+    );
+  }
+}
+
+function isObservableReturningFunctionType(type: ts.Type): boolean {
+  return tsutils.unionConstituents(type).some(subType =>
+    subType.getCallSignatures().some(signature =>
+      tsutilsEtcCouldBeType(signature.getReturnType(), 'Observable'),
+    ),
+  );
 }
 
 function isVoidReturningFunctionType(

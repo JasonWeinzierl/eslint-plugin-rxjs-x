@@ -46,6 +46,37 @@ ruleTester({ types: true }).run('no-misused-observables', noMisusedObservablesRu
         new Foo;
       `,
     },
+    {
+      name: 'void return argument; Observable-returning overload in either order',
+      code: stripIndent`
+        import { Observable, of } from "rxjs";
+
+        declare function voidFirst(callback: () => void): void;
+        declare function voidFirst(callback: () => Observable<number>): void;
+
+        declare function observableFirst(callback: () => Observable<number>): void;
+        declare function observableFirst(callback: () => void): void;
+
+        voidFirst(() => of(42));
+        observableFirst(() => of(42));
+      `,
+    },
+    {
+      name: 'void return argument; optional rest tuple element omitted',
+      code: stripIndent`
+        declare function tuple(...args: [string, (() => void)?]): void;
+        tuple("label");
+      `,
+    },
+    {
+      name: 'void return argument; contextual type accepts an Observable-returning function',
+      code: stripIndent`
+        import { Observable, of } from "rxjs";
+
+        declare function useCallback<T extends () => unknown>(callback: T): T;
+        useCallback<(() => void) | (() => Observable<number>)>(() => of(42));
+      `,
+    },
     // #endregion valid; void return argument
     // #region valid; void return attribute
     {
@@ -289,6 +320,16 @@ ruleTester({ types: true }).run('no-misused-observables', noMisusedObservablesRu
         }
       `,
     },
+    {
+      name: 'void return return value; no enclosing function in CommonJS',
+      code: stripIndent`
+        import { of } from "rxjs";
+
+        {
+          return () => of(42);
+        }
+      `,
+    },
     // #endregion valid; void return return value
     // #region valid; void return variable
     {
@@ -397,6 +438,51 @@ ruleTester({ types: true }).run('no-misused-observables', noMisusedObservablesRu
         }
         new Foo(() => of(42));
                 ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+      `,
+    ),
+    fromFixture(
+      'void return argument; array rest parameter',
+      stripIndent`
+        import { of } from "rxjs";
+
+        declare function run(label: string, ...callbacks: (() => void)[]): void;
+        run("label", () => 42, () => of(42));
+                               ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+      `,
+    ),
+    fromFixture(
+      'void return argument; tuple rest parameter',
+      stripIndent`
+        import { of } from "rxjs";
+
+        declare function run(...args: [string, () => void]): void;
+        run("label", () => of(42));
+                     ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+      `,
+    ),
+    fromFixture(
+      'void return argument; contextual type of a generic callback',
+      stripIndent`
+        import { of } from "rxjs";
+
+        declare function useCallback<T extends () => unknown>(callback: T): T;
+        useCallback<() => void>(() => of(42));
+                                ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+      `,
+    ),
+    fromFixture(
+      'void return argument; contextual type of generic rest callbacks',
+      stripIndent`
+        import { of } from "rxjs";
+
+        declare function run<T extends () => unknown>(...callbacks: (T | string)[]): void;
+        run<() => void>(
+          () => of(42),
+          ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+          "label",
+          () => of(42),
+          ~~~~~~~~~~~~ [forbiddenVoidReturnArgument]
+        );
       `,
     ),
     // #endregion invalid; void return argument
