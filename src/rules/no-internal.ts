@@ -11,7 +11,6 @@ export const noInternalRule = ruleCreator({
       description: 'Disallow importing internal modules.',
       recommended: 'recommended',
     },
-    fixable: 'code',
     hasSuggestions: true,
     messages: {
       forbidden: 'RxJS imports from internal are forbidden.',
@@ -40,6 +39,9 @@ export const noInternalRule = ruleCreator({
       if (/^['"]rxjs\/internal\/observable/.test(location)) {
         return `${quote}rxjs${quote}`;
       }
+      if (/^['"]rxjs\/internal\/operators\/(?:groupBy|onErrorResumeNextWith|timeout)['"]$/.test(location)) {
+        return `${quote}rxjs${quote}`;
+      }
       if (/^['"]rxjs\/internal\/operators/.test(location)) {
         return `${quote}rxjs/operators${quote}`;
       }
@@ -51,6 +53,9 @@ export const noInternalRule = ruleCreator({
       }
       if (/^['"]rxjs\/internal\/testing/.test(location)) {
         return `${quote}rxjs/testing${quote}`;
+      }
+      if (/^['"]rxjs\/internal\/[^/]+['"]$/.test(location)) {
+        return `${quote}rxjs${quote}`;
       }
       return undefined;
     }
@@ -66,7 +71,6 @@ export const noInternalRule = ruleCreator({
             return fixer.replaceText(node, replacement!);
           }
           context.report({
-            fix,
             messageId: 'forbidden',
             node,
             suggest: [{ fix, messageId: 'suggest' }],
