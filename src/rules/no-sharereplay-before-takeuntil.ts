@@ -74,7 +74,7 @@ export const noSharereplayBeforeTakeuntilRule = ruleCreator({
       }
 
       const refCountElement = shareReplayConfig.properties
-        .filter(isProperty)
+        .filter(prop => isProperty(prop))
         .find(prop =>
           isIdentifier(prop.key)
           && prop.key.name === 'refCount');
