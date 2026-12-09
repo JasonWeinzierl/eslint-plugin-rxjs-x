@@ -4,6 +4,14 @@
 
 [npm history](https://www.npmjs.com/package/eslint-plugin-rxjs-x?activeTab=versions)
 
+## [1.0.8](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/compare/v1.0.7...v1.0.8) (2026-12-09)
+
+
+### Fixes
+
+* **just:** only autofix when safe ([#577](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/issues/577)) ([60e6ebb](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/60e6ebb07a1a6e06ebcbaaf6e6a4c0d301a293db))
+* **no-internal:** downgrade to suggestion ([#576](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/issues/576)) ([09c9dc7](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/09c9dc7244091e80b2d40e3edef4267424af395d))
+
 ## [1.0.7](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/compare/v1.0.6...v1.0.7) (2026-11-23)
 
 
