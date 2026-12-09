@@ -2,6 +2,19 @@
 
 [npm history](https://www.npmjs.com/package/eslint-plugin-rxjs-x?activeTab=versions)
 
+## v0.9.7 (2026-12-09)
+
+### Fixes
+
+- **finnish**: skip all function-valued names when the `functions` option is off, including variables, parameters, properties, and object literal keys ([#580](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/580)) ([aa49a21](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/aa49a2156e4ca2afd2391485aea62d236909cd8a))
+- **no-misused-observables**: do not report a callback when another overload accepts an Observable-returning function ([#581](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/581)) ([219ea35](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/219ea35d5f53f708686ec214feb03bdc0feefb9c))
+- **no-misused-observables**: check callbacks passed to array and tuple rest parameters ([#581](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/581)) ([219ea35](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/219ea35d5f53f708686ec214feb03bdc0feefb9c))
+- **no-misused-observables**: check the contextual type of arguments ([#581](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/581)) ([219ea35](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/219ea35d5f53f708686ec214feb03bdc0feefb9c))
+- **no-misused-observables**: handle a `return` outside of any function ([#581](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/581)) ([219ea35](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/219ea35d5f53f708686ec214feb03bdc0feefb9c))
+- **no-misused-observables**: skip argument checks for calls without arguments ([#581](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/581)) ([219ea35](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/219ea35d5f53f708686ec214feb03bdc0feefb9c))
+- **no-internal**: downgrade autofix to a suggestion ([#582](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/582)) ([a885ecd](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/a885ecd4b3ec045a28b93de47d118f2a7dfa3bb7))
+- **just**: only autofix when safe ([#583](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/pull/583)) ([ef2ac18](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/commit/ef2ac18a09b42a72504e3dc8da8c94ab38e085cb))
+
 ## v0.9.6 (2026-07-28)
 
 ### Fixes
