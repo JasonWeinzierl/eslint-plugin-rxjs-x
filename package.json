@@ -78,7 +78,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-regexp": "^3.3.3",
     "eslint-plugin-unicorn": "^64.0.0",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "jsonc-eslint-parser": "^3.3.2",
     "markdownlint-cli2": "~0.24.2",
     "rxjs": "^7.8.2",
