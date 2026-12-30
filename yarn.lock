@@ -416,14 +416,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fast-check/vitest@npm:^0.6.1":
-  version: 0.6.1
-  resolution: "@fast-check/vitest@npm:0.6.1"
+"@fast-check/vitest@npm:^0.6.2":
+  version: 0.6.2
+  resolution: "@fast-check/vitest@npm:0.6.2"
   dependencies:
     fast-check: "npm:^4.10.3 || >=5.0.0-alpha <5.0.0 || ^5.0.0"
   peerDependencies:
     vitest: ^4.1.0 || ^5.0.0
-  checksum: 10c0/a88788b4a90927b587bcf4a57b4072871c0199bfd151f306102f507161eae8d8068517550444283e0ffe9ba2030ca8fd66b43088ad9c9416b7fdccb7b5c8139c
+  checksum: 10c0/3d30a9f7791723a89df4a450fc925b36f297afc3917aab2113b620f53e12e120f5ed7f873ebee56a00fa75fe9ab0e0dbc001d6822dce3061d9e84098f6708cfd
   languageName: node
   linkType: hard
 
@@ -2691,7 +2691,7 @@ __metadata:
     "@commitlint/cli": "npm:^21.3.0"
     "@commitlint/config-conventional": "npm:^21.3.0"
     "@eslint/js": "npm:^10.0.1"
-    "@fast-check/vitest": "npm:^0.6.1"
+    "@fast-check/vitest": "npm:^0.6.2"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     "@types/common-tags": "npm:^1.8.4"
     "@types/node": "npm:~20.19.43"
