@@ -18,6 +18,7 @@ const linter = new Linter();
 
 // Similar to rule-tester.ts setup.
 const linterConfig = {
+  files: ['**/*.ts'],
   plugins: { 'rxjs-x': rxjsX },
   rules: allRules,
   languageOptions: {
