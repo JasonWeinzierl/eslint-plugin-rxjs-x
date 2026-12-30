@@ -72,6 +72,11 @@ export default defineConfig(gitignore(), {
       projectService: true,
     },
   },
+  settings: {
+    'eslint-plugin': {
+      ruleTesterConstructors: ['RuleTester', 'ruleTester'],
+    },
+  },
   rules: {
     'import-x/consistent-type-specifier-style': 'warn',
 

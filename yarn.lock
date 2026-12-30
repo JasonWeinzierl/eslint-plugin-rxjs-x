@@ -2313,27 +2313,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-eslint-plugin@npm:7.3.1":
-  version: 7.3.1
-  resolution: "eslint-plugin-eslint-plugin@npm:7.3.1"
+"eslint-plugin-eslint-plugin@npm:7.6.2":
+  version: 7.6.2
+  resolution: "eslint-plugin-eslint-plugin@npm:7.6.2"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.4.0"
     estraverse: "npm:^5.3.0"
   peerDependencies:
     eslint: ">=9.0.0"
-  checksum: 10c0/00a7930fc2f32c0ba39124c096ba78f0179438e528bd613b26a560da62c6fe91976726536a6bba2e945219e1371a11165d06933e6c05db9831b29ffd12272fe2
+  checksum: 10c0/3a520ed4f2e75e08692be3e8813afdad9ac09670141d826d42c4816457f90336774badc27f73e75a67fb0e0948f30cd739a10cd7c85e0057a7c666a6a21ba3a8
   languageName: node
   linkType: hard
 
-"eslint-plugin-eslint-plugin@patch:eslint-plugin-eslint-plugin@npm%3A7.3.1#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.3.1-6b766f9a07.patch":
-  version: 7.3.1
-  resolution: "eslint-plugin-eslint-plugin@patch:eslint-plugin-eslint-plugin@npm%3A7.3.1#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.3.1-6b766f9a07.patch::version=7.3.1&hash=1b8990"
+"eslint-plugin-eslint-plugin@patch:eslint-plugin-eslint-plugin@npm%3A7.6.2#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.6.2-f996c8b7e2.patch":
+  version: 7.6.2
+  resolution: "eslint-plugin-eslint-plugin@patch:eslint-plugin-eslint-plugin@npm%3A7.6.2#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.6.2-f996c8b7e2.patch::version=7.6.2&hash=e19bfa"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.4.0"
     estraverse: "npm:^5.3.0"
   peerDependencies:
     eslint: ">=9.0.0"
-  checksum: 10c0/a5b2a1a20c259269963cd8c141265fb45365815f633e488ba9486b11e61f743635aba3ee11deecd89c47661a0ab93f5fd9040a1449db036e7f59cca56ea5c90e
+  checksum: 10c0/0695ded5441f08f2681c278f2fa081512b0cbb71f8062a1f70f62840e6c3ddf92c636a6da1f3f4b36b1f56da0a601808faec76d11720ad6ea06301ab4cad6805
   languageName: node
   linkType: hard
 
@@ -2474,7 +2474,7 @@ __metadata:
     eslint-config-flat-gitignore: "npm:^2.4.0"
     eslint-doc-generator: "npm:^3.7.1"
     eslint-import-resolver-typescript: "npm:^4.4.6"
-    eslint-plugin-eslint-plugin: "patch:eslint-plugin-eslint-plugin@npm%3A7.3.1#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.3.1-6b766f9a07.patch"
+    eslint-plugin-eslint-plugin: "patch:eslint-plugin-eslint-plugin@npm%3A7.6.2#~/.yarn/patches/eslint-plugin-eslint-plugin-npm-7.6.2-f996c8b7e2.patch"
     eslint-plugin-import-x: "npm:^4.19.0"
     eslint-plugin-n: "npm:^18.6.0"
     eslint-plugin-package-json: "npm:~1.3.0"

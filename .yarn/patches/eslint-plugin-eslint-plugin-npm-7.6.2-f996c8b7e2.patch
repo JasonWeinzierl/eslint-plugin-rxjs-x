@@ -1,0 +1,35 @@
+diff --git a/dist/rules/require-test-case-name.mjs b/dist/rules/require-test-case-name.mjs
+index 4f4d2c775459c2d68ecb1f7d432741623d577584..6517578ab639eef51a7cc32db5a9f9e7cda8e994 100644
+--- a/dist/rules/require-test-case-name.mjs
++++ b/dist/rules/require-test-case-name.mjs
+@@ -53,6 +53,13 @@ const rule = {
+ 					hasName: false,
+ 					hasConfig: false
+ 				};
++				// We use tagged template literals to strip indentation in test cases.
++				if (testCase.type === "TaggedTemplateExpression") return {
++					node: testCase,
++					isObject: false,
++					hasName: false,
++					hasConfig: false
++				};
+ 				if (testCase.type === "ObjectExpression") {
+ 					let hasName = false;
+ 					let hasConfig = false;
+diff --git a/dist/rules/test-case-shorthand-strings.mjs b/dist/rules/test-case-shorthand-strings.mjs
+index 8edbaf4f3761a3880430b612e11e61edacf6fffa..bc851c2e42085b922f00ba41c02fd224161c88a0 100644
+--- a/dist/rules/test-case-shorthand-strings.mjs
++++ b/dist/rules/test-case-shorthand-strings.mjs
+@@ -36,6 +36,12 @@ const rule = {
+ 					shorthand: true,
+ 					needsLongform: false
+ 				};
++				// We use tagged template literals to strip indentation in test cases.
++				if (testCase.type === "TaggedTemplateExpression") return {
++					node: testCase,
++					shorthand: true,
++					needsLongform: false
++				};
+ 				if (testCase.type === "ObjectExpression") return {
+ 					node: testCase,
+ 					shorthand: false,
