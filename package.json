@@ -82,7 +82,7 @@
     "jsonc-eslint-parser": "^3.3.2",
     "markdownlint-cli2": "~0.24.2",
     "rxjs": "^7.8.2",
-    "tsdown": "0.22.13",
+    "tsdown": "0.23.11",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0",
     "unrun": "~0.3.1",
