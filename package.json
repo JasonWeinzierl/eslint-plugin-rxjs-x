@@ -42,8 +42,11 @@
     "lint-docs": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "lint-eslint-docs": "yarn build && eslint-doc-generator --check",
     "lint-js": "eslint",
+    "lint-tsgo": "TYPESCRIPT_ESLINT_EXPERIMENTAL_BACKEND=tsgo eslint",
     "test": "vitest",
-    "typecheck": "tsc --noEmit"
+    "test-tsgo": "TYPESCRIPT_ESLINT_EXPERIMENTAL_BACKEND=tsgo vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck-tsgo": "./node_modules/@typescript/native/bin/tsc --noEmit"
   },
   "dependencies": {
     "@typescript-eslint/utils": "^8.58.0",
@@ -58,7 +61,8 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/common-tags": "^1.8.4",
     "@types/node": "~20.19.43",
-    "@typescript-eslint/rule-tester": "^8.75.0",
+    "@typescript-eslint/rule-tester": "^8.79.0",
+    "@typescript/native": "npm:typescript@~7.1.2",
     "@typescript/vfs": "^1.6.6",
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/eslint-plugin": "^1.6.28",
@@ -80,7 +84,7 @@
     "rxjs": "^7.8.2",
     "tsdown": "0.22.13",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.79.0",
     "unrun": "~0.3.1",
     "vite": "8.3.7",
     "vitest": "^4.1.12"

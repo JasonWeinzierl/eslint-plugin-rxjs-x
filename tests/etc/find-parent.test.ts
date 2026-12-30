@@ -1,5 +1,5 @@
 import { AST_NODE_TYPES, TSESTree as es } from '@typescript-eslint/utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 import { findParent } from '../../src/etc/find-parent';
 
 function makeNode(type: AST_NODE_TYPES, parent?: es.Node): es.Node {
@@ -68,12 +68,12 @@ describe('findParent', () => {
         (): 'break' | 'continue' | 'return' => 'continue',
       );
 
-      const validStringAssignment: es.Node | undefined = fromString;
-      const validStringLiteralAssignment: es.Node | undefined = fromStringLiteral;
-      const validPredicateAssignment: es.Node | undefined = fromPredicate;
-      expect(validStringAssignment).toBeUndefined();
-      expect(validStringLiteralAssignment).toBeUndefined();
-      expect(validPredicateAssignment).toBeUndefined();
+      expectTypeOf(fromString).toEqualTypeOf<es.Node | undefined>();
+      expectTypeOf(fromStringLiteral).toEqualTypeOf<es.Node | undefined>();
+      expectTypeOf(fromPredicate).toEqualTypeOf<es.Node | undefined>();
+      expect(fromString).toBeUndefined();
+      expect(fromStringLiteral).toBeUndefined();
+      expect(fromPredicate).toBeUndefined();
 
       // @ts-expect-error Non-literal string calls should not narrow to Program.
       const invalidStringAssignment: es.Program | undefined = fromString;

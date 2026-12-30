@@ -23,6 +23,10 @@ updates:
         update-types:
           - version-update:semver-major
           - version-update:semver-minor
+      - dependency-name: "@typescript/native"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
     versioning-strategy: increase
     groups:
       vitest:
