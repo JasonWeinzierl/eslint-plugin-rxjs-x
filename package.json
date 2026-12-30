@@ -64,7 +64,7 @@
     "@typescript-eslint/rule-tester": "^8.79.0",
     "@typescript/native": "npm:typescript@~7.1.2",
     "@typescript/vfs": "^1.6.6",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "common-tags": "^1.8.2",
     "eslint": "^10.16.0",
@@ -87,7 +87,7 @@
     "typescript-eslint": "^8.79.0",
     "unrun": "~0.3.1",
     "vite": "8.3.7",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "dependenciesMeta": {
     "unrs-resolver": {
